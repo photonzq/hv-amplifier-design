@@ -1,0 +1,125 @@
+* Design A with an LT1028-class DC servo (U1: integrator 10k/1n, injection 100 kOhm)
+* +-100 V, DC-10 MHz amplifier for capacitive loads (gain 40, 50-ohm input), +-120 V rails.
+* Load: 300 pF behind RS = 47 ohm.  Analyses: a +-100 V step (below), or uncomment the
+* AC sweep.  Run with:  ngspice -b <file>   or open the file in LTspice.
+* Models: ../sim/models/_lib/ (vendor cards; KSA1381 CJC corrected, see models.py).
+* Parts of design A, the symmetric voltage-feedback amplifier (subcircuit HVA):
+*   Q1/Q2, Q3/Q4  complementary input pairs on +-12 V (2N3904/2N3906 class), each with
+*                 100-ohm emitter resistors; the degeneration lowers the transconductance so
+*                 that the dominant-pole capacitors can be small, which raises the slew rate
+*   QTN/QTP       19-mA tail current sources ((2.0 V - VBE)/66.5 ohm, note Eq. 18)
+*   XQ5-XQ8       300-V cascodes (KSC3503/KSA1381, bases at +-6 V) that keep the input pairs
+*                 at about 5 V and take the high voltage
+*   RC1-RC4       100-ohm loads to the +-120 V rails; the drop across RC1 (RC3) drives the
+*                 PNP (NPN) VAS transistor, so the VAS idles at (I_tail/2*RC - VEB)/REV = 7 mA
+*                 and can swing to about 34-37 mA when the input pair switches fully (note Eq. 19)
+*   Q9/Q10        voltage-amplification (VAS) transistors with 33-ohm emitter resistors
+*   XQ11/XQ12     300-V cascodes of the VAS, bases 6 V inside the rails (VCV1, VCV2)
+*   QB, RB1, RB2  VBE multiplier between bp and bn; RB1 sets the output idle current (50 mA)
+*   CB            10 nF across the multiplier, so the two halves move together at speed
+*   CC1/CC2       3 pF from each VAS node to ground: the dominant pole (with the device
+*                 capacitances, about 14 pF in all), for 53-61 degrees of phase margin
+*   XQ13/XQ14     drivers (KSC3503/KSA1381) with RD = 68 ohm between their emitters
+*   CDD           1 uF across RD: supplies the current that recharges the output pair's
+*                 collector-base capacitance on each edge, which RD alone cannot (note
+*                 Section 3.1); its value sets the ripple across the link, 3 mV at full power
+*   QC, RCA, RCB  clamp across RD: a VBE multiplier (2N3904, 820 ohm over 1 kOhm, 5 mA at idle)
+*                 that carries the part of that charge, 30 mA on average at 2 MHz and full
+*                 swing, which RD cannot carry, so the output pair's bias settles instead of
+*                 drifting at full power (note Section 3.1)
+*   XQ15/XQ16     MJE15034/MJE15035 output pair (350 V, 4 A, f_T >= 30 MHz), 1-ohm emitters
+*   QL1/QL2       current limiters: they divert the VAS current when the drop across an
+*                 emitter resistor reaches one VBE (onset 0.7-0.8 A, limit 0.9-1.2 A)
+* Outside the subcircuit: RF/RG set the gain (1 + 3900/100 = 40); RS = 47 ohm isolates the
+* load capacitance from the loop; RTERM is the 50-ohm input termination.
+*   XU1 (OPBEH, first-order LT1028-like model), RD1/RD2, RSI/CSI, RINJ: DC servo
+.include "../sim/models/_lib/lv_models.lib"
+.include "../sim/models/_lib/onsemi_bjt.lib"
+.include "../sim/models/_lib/diodes_bjt.lib"
+.include "../sim/models/_lib/behavioral.lib"
+.options reltol=1e-4 gmin=1e-12 itl1=500 itl4=200
+
+.subckt HVA inp inn outi vp vn vpl vnl
+* NPN input pair, degenerated, tail current source to vnl, high-voltage cascodes
+Q1 c1 inp e1 2N3904
+Q2 c2 inn e2 2N3904
+RE1 e1 tn 100
+RE2 e2 tn 100
+QTN tn btn etn 2N3904
+RTN etn vnl 66.5
+VTN btn vnl DC 2.0
+VCN bcn 0 DC 6
+XQ5 a1 bcn c1 KSC3503
+XQ6 a2 bcn c2 KSC3503
+RC1 vp a1 100
+RC2 vp a2 100
+* PNP input pair, mirror image
+Q3 c3 inp e3 2N3906
+Q4 c4 inn e4 2N3906
+RE3 e3 tp 100
+RE4 e4 tp 100
+QTP tp btp etp 2N3906
+RTP vpl etp 66.5
+VTP vpl btp DC 2.0
+VCP bcp 0 DC -6
+XQ7 b1 bcp c3 KSA1381
+XQ8 b2 bcp c4 KSA1381
+RC3 b1 vn 100
+RC4 b2 vn 100
+* complementary VAS, each with a high-voltage cascode (bases 6 V inside the rails)
+Q9 k1 a1 e9 2N3906
+REV1 vp e9 33
+VCV1 vp bcv1 DC 6
+XQ11 bp bcv1 k1 KSA1381
+Q10 k2 b1 e10 2N3904
+REV2 e10 vn 33
+VCV2 bcv2 vn DC 6
+XQ12 bn bcv2 k2 KSC3503
+* bias spreader (VBE multiplier) and dominant-pole capacitors
+QB bp bb bn 2N3904
+RB1 bp bb 2.742k
+RB2 bb bn 1k
+CB bp bn 10n
+CC1 bp 0 3p
+CC2 bn 0 3p
+* drivers
+XQ13 vp bp d1 KSC3503
+XQ14 vn bn d2 KSA1381
+RD d1 d2 68
+CDD d1 d2 1u
+QC d1 bcl d2 2N3904
+RCA d1 bcl 820
+RCB bcl d2 1k
+* outputs
+XQ15 vp d1 o1 MJE15034
+XQ16 vn d2 o2 MJE15035
+RO1 o1 outi 1.0
+RO2 o2 outi 1.0
+* current limiters
+QL1 bp bl1 outi 2N3904
+RL1 o1 bl1 100
+QL2 bn bl2 outi 2N3906
+RL2 o2 bl2 100
+.ends
+VVP vp 0 DC 120
+VVN vn 0 DC -120
+VVPL vpl 0 DC 12
+VVNL vnl 0 DC -12
+VIN in 0 DC 0 PULSE(-2.5 2.5 200n 1n 1n 1.8u 4u)
+RTERM in 0 50
+X1 in inn outi vp vn vpl vnl HVA
+RF outi inn 3900
+RG inn 0 100
+RS outi out 47
+CL out 0 3e-10
+RD1 out sdiv 39k
+RD2 sdiv 0 1k
+VOSU sdiv sdp DC 0
+XU1 sdp sn so vpl vnl OPBEH params: GBW=75meg SR=15e6
+RSI in sn 10k
+CSI sn so 1n
+RINJ so inn 100k
+* the amplifier's high-voltage output is node out (across CL); outi is before RS
+.tran 0.2n 4.2u 0 0.2n
+* .ac dec 50 1k 200meg
+.end

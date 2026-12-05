@@ -1,0 +1,17 @@
+loop piezo, no cable: crossover 7.24 MHz, PM 55.2 deg, GM 14.8 dB, 1 crossing(s)
+loop piezo, RG-62 5 m: crossover 6.31 MHz, PM 58.4 deg, GM 13.5 dB, 1 crossing(s)
+loop RG-62 5 m, 300 pF: crossover 6.31 MHz, PM 58.4 deg, GM 13.5 dB, 1 crossing(s)
+loop RG-62 5 m, 93 ohm at the load: crossover 6.92 MHz, PM 57.7 deg, GM 15.8 dB, 1 crossing(s)
+loop RG-62 5 m, R_S = 93 ohm: crossover 6.61 MHz, PM 60.0 deg, GM 15.4 dB, 1 crossing(s)
+loop RG-62 23.8 m, 300 pF: crossover 6.31 MHz, PM 57.5 deg, GM 13.9 dB, 1 crossing(s)
+loop RG-62 24.4 m, 93 ohm at the load: crossover 6.61 MHz, PM 59.4 deg, GM 15.8 dB, 1 crossing(s)
+loop RG-62 23.8 m, R_S = 93 ohm: crossover 6.61 MHz, PM 60.3 deg, GM 15.9 dB, 1 crossing(s)
+step RG-62 5 m, 300 pF: overshoot 30.0 %, 10-90 % 37 ns, settles to 1 % in 336 ns 
+step RG-62 5 m, 93 ohm at the load: overshoot 0.8 %, 10-90 % 62 ns, settles to 1 % in 132 ns 
+step RG-62 5 m, R_S = 93 ohm: overshoot 0.0 %, 10-90 % 61 ns, settles to 1 % in 137 ns 
+sine piezo, no cable 2 MHz: amplitude across the load's capacitance 61.6 V, THD 4.57 %, current peak 0.70 A, R_S 12.7 W, NPN output transistor 13.0 W 
+sine piezo, RG-62 5 m 2 MHz: amplitude across the load's capacitance 60.9 V, THD 11.20 %, current peak 0.75 A, R_S 14.3 W, NPN output transistor 14.3 W 
+sine RG-62 23.8 m, 300 pF 2 MHz: amplitude across the load's capacitance 42.8 V, THD 56.69 %, current peak 1.22 A, R_S 16.3 W, NPN output transistor 24.5 W 
+sine RG-62 24.4 m, 93 ohm at the load 2 MHz: amplitude across the load's capacitance 75.6 V, THD 13.96 %, current peak 0.88 A, R_S 20.0 W, NPN output transistor 24.9 W 
+sine RG-62 23.8 m, R_S = 93 ohm 2 MHz: amplitude across the load's capacitance 70.4 V, THD 17.93 %, current peak 0.88 A, R_S 31.1 W, NPN output transistor 16.3 W 
+done in 201 s

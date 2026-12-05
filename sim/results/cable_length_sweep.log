@@ -1,0 +1,33 @@
+sine sweep RG-58 1 m: load amplitude 98.7 V, THD 0.53 %, current peak 0.49 A, rms 0.35 A, NPN output transistor 17.6 W 
+   1 m: outi fundamental 100.0 V, current fundamental 0.496 A (10 s)
+sine sweep RG-58 2 m: load amplitude 99.0 V, THD 0.64 %, current peak 0.61 A, rms 0.44 A, NPN output transistor 20.6 W 
+   2 m: outi fundamental 100.1 V, current fundamental 0.621 A (22 s)
+sine sweep RG-58 3 m: load amplitude 97.7 V, THD 2.78 %, current peak 0.70 A, rms 0.52 A, NPN output transistor 23.4 W 
+   3 m: outi fundamental 98.6 V, current fundamental 0.732 A (38 s)
+sine sweep RG-58 4 m: load amplitude 91.1 V, THD 5.91 %, current peak 0.77 A, rms 0.57 A, NPN output transistor 24.0 W 
+   4 m: outi fundamental 91.7 V, current fundamental 0.790 A (53 s)
+sine sweep RG-58 5 m: load amplitude 81.4 V, THD 10.37 %, current peak 0.84 A, rms 0.58 A, NPN output transistor 23.4 W 
+   5 m: outi fundamental 81.6 V, current fundamental 0.800 A (70 s)
+sine sweep RG-58 6 m: load amplitude 73.8 V, THD 15.87 %, current peak 0.88 A, rms 0.59 A, NPN output transistor 23.3 W 
+   6 m: outi fundamental 73.8 V, current fundamental 0.807 A (90 s)
+sine sweep RG-58 8 m: load amplitude 58.5 V, THD 35.95 %, current peak 1.06 A, rms 0.59 A, NPN output transistor 22.8 W 
+   8 m: outi fundamental 58.1 V, current fundamental 0.763 A (109 s)
+sine sweep RG-58 12 m: load amplitude 48.3 V, THD 49.41 %, current peak 0.97 A, rms 0.60 A, NPN output transistor 24.2 W 
+   12 m: outi fundamental 47.3 V, current fundamental 0.799 A (135 s)
+sine sweep RG-58 17 m: load amplitude 24.5 V, THD 98.04 %, current peak 1.21 A, rms 0.57 A, NPN output transistor 22.9 W 
+   17 m: outi fundamental 23.9 V, current fundamental 0.495 A (167 s)
+sine sweep RG-58 21.8 m: load amplitude 32.1 V, THD 47.99 %, current peak 1.17 A, rms 0.60 A, NPN output transistor 23.9 W 
+   21.8 m: outi fundamental 30.8 V, current fundamental 0.653 A (207 s)
+sine sweep RG-58 27 m: load amplitude 37.3 V, THD 74.86 %, current peak 1.15 A, rms 0.61 A, NPN output transistor 23.9 W 
+   27 m: outi fundamental 36.5 V, current fundamental 0.724 A (256 s)
+sine sweep RG-58 32 m: load amplitude 65.0 V, THD 15.58 %, current peak 1.29 A, rms 0.79 A, NPN output transistor 25.1 W 
+   32 m: outi fundamental 67.4 V, current fundamental 1.010 A (314 s)
+sine sweep RG-58 36 m: load amplitude 63.7 V, THD 12.84 %, current peak 1.29 A, rms 0.78 A, NPN output transistor 28.0 W 
+   36 m: outi fundamental 64.3 V, current fundamental 0.925 A (381 s)
+sine sweep RG-58 39 m: load amplitude 79.6 V, THD 14.86 %, current peak 1.07 A, rms 0.59 A, NPN output transistor 23.5 W 
+   39 m: outi fundamental 80.8 V, current fundamental 0.751 A (460 s)
+sine sweep RG-58 42 m: load amplitude 96.8 V, THD 0.46 %, current peak 0.55 A, rms 0.40 A, NPN output transistor 17.7 W 
+   42 m: outi fundamental 98.8 V, current fundamental 0.564 A (537 s)
+sine sweep RG-58 46.6 m: load amplitude 97.0 V, THD 0.36 %, current peak 0.02 A, rms 0.01 A, NPN output transistor 8.0 W 
+   46.6 m: outi fundamental 99.4 V, current fundamental 0.014 A (626 s)
+done in 626 s

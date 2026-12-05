@@ -1,0 +1,1024 @@
+{
+ "two-layer": {
+  "branches": {
+   "NPN driver base": 22.842787325920497,
+   "NPN CB to base": 29.53336553947978,
+   "NPN driver emitter": 34.23886631781047,
+   "NPN output emitter": 32.27308319205202,
+   "NPN collector": 9.442318630723403,
+   "NPN driver collector": 10.030724082359601,
+   "NPN sense": 2.6799218807447343,
+   "PNP driver base": 22.842787325920497,
+   "PNP CB to base": 29.75290254571601,
+   "PNP driver emitter": 34.235016627765624,
+   "PNP output emitter": 41.534735918146005,
+   "PNP collector": 9.442318630723403,
+   "PNP driver collector": 10.030724082359601,
+   "PNP sense": 2.6799218807447294,
+   "star to R_S": 3.583686187557347
+  },
+  "capacitance": {
+   "bp": {
+    "traces": 5.269126532771044,
+    "pads": 0.15478846755697973,
+    "total": 5.423915000328024
+   },
+   "bn": {
+    "traces": 3.417176711274603,
+    "pads": 0.1547884675569798,
+    "total": 3.571965178831583
+   },
+   "outi": {
+    "traces": 5.359987372294023,
+    "pads": 0.4451438624213725,
+    "total": 5.805131234715395
+   },
+   "d1": {
+    "traces": 2.8164174840805827,
+    "pads": 0.24036397368601245,
+    "total": 3.0567814577665953
+   },
+   "d2": {
+    "traces": 3.902544904203225,
+    "pads": 0.24566122095874468,
+    "total": 4.14820612516197
+   },
+   "e15": {
+    "traces": 0.31028581595759663,
+    "pads": 0.24244335294117644,
+    "total": 0.5527291688987731
+   },
+   "e16": {
+    "traces": 0.31028581595759663,
+    "pads": 0.24244335294117675,
+    "total": 0.5527291688987734
+   },
+   "b13": {
+    "traces": 0.08687517050299531,
+    "pads": 0.10062310588235283,
+    "total": 0.18749827638534816
+   },
+   "b15": {
+    "traces": 0.09578931843286788,
+    "pads": 0.1190949803921569,
+    "total": 0.21488429882502477
+   }
+  }
+ },
+ "JLC04161H-7628": {
+  "branches": {
+   "NPN driver base": 14.188001623045587,
+   "NPN CB to base": 16.766455151862115,
+   "NPN driver emitter": 21.642834564603703,
+   "NPN output emitter": 14.150557926781683,
+   "NPN collector": 6.811248351736258,
+   "NPN driver collector": 7.25707147256556,
+   "NPN sense": 1.352359733008447,
+   "PNP driver base": 14.188001623045587,
+   "PNP CB to base": 16.76886247133937,
+   "PNP driver emitter": 21.663385776549504,
+   "PNP output emitter": 14.150557926781683,
+   "PNP collector": 6.811248351736259,
+   "PNP driver collector": 7.257071472565562,
+   "PNP sense": 1.35235973300845,
+   "star to R_S": 1.7465891399721214
+  },
+  "branches_void": {
+   "NPN driver base": 20.099710019442856,
+   "NPN CB to base": 26.530418244459177,
+   "NPN driver emitter": 21.642834564603703,
+   "NPN output emitter": 14.150557926781683,
+   "NPN collector": 6.811248351736258,
+   "NPN driver collector": 7.25707147256556,
+   "NPN sense": 1.352359733008447,
+   "PNP driver base": 20.099710019442856,
+   "PNP CB to base": 26.539146862248337,
+   "PNP driver emitter": 21.663385776549504,
+   "PNP output emitter": 14.150557926781683,
+   "PNP collector": 6.811248351736259,
+   "PNP driver collector": 7.257071472565562,
+   "PNP sense": 1.35235973300845
+  },
+  "groups": {
+   "NPN driver base": {
+    "trace over L2": 4.047947218072205,
+    "part RX13": 0.6643512216313394,
+    "lead, body to board": 3.115165803420921,
+    "inside the package": 6.360537379921122
+   },
+   "NPN CB to base": {
+    "trace over L2": 6.62701987290142,
+    "part RX13": 0.6643512216313395,
+    "lead, body to board": 3.115165803420921,
+    "inside the package": 6.359918253908434
+   },
+   "NPN driver emitter": {
+    "inside the package": 9.32937293447407,
+    "lead, body to board": 5.183952856261543,
+    "trace over L2": 1.7785593190356825,
+    "through-hole or via": 0.23738249928989041,
+    "plane transition": 1.3572560628340729,
+    "trace over L3": 3.084351102715642,
+    "part RX15": 0.6719597899928009
+   },
+   "NPN output emitter": {
+    "inside the package": 3.662265176881471,
+    "lead, body to board": 2.7635663852236423,
+    "trace over L2": 0.6062234124998447,
+    "part RO1": 1.2481942317932304,
+    "through-hole or via": 0.1368266358527645,
+    "plane transition": 0.6786280314170364,
+    "trace over L3": 5.054854053113694
+   },
+   "NPN collector": {
+    "inside the package": 2.8207721512746087,
+    "lead, body to board": 2.662837056972209,
+    "trace over L2": 0.48351213038864804,
+    "part C15d": 0.7411849465389545,
+    "through-hole or via": 0.10294206656183685
+   },
+   "NPN driver collector": {
+    "inside the package": 3.179749264641186,
+    "lead, body to board": 2.694963891227095,
+    "trace over L2": 0.5419453940601227,
+    "part C13d": 0.7395620037554109,
+    "through-hole or via": 0.10085091888174455
+   },
+   "NPN sense": {
+    "part RO1": 1.3523597330084467
+   },
+   "PNP driver base": {
+    "trace over L2": 4.047947218072205,
+    "part RX14": 0.6643512216313394,
+    "lead, body to board": 3.115165803420921,
+    "inside the package": 6.360537379921122
+   },
+   "PNP CB to base": {
+    "trace over L2": 6.6282235326400505,
+    "part RX14": 0.6643512216313395,
+    "lead, body to board": 3.115165803420921,
+    "inside the package": 6.3611219136470645
+   },
+   "PNP driver emitter": {
+    "inside the package": 9.344931176889562,
+    "lead, body to board": 5.189746934515028,
+    "trace over L2": 1.7784987192196362,
+    "through-hole or via": 0.23765237130871514,
+    "plane transition": 1.3572560628340729,
+    "trace over L3": 3.0833357101583996,
+    "part RX16": 0.6719648016240913
+   },
+   "PNP output emitter": {
+    "inside the package": 3.662265176881469,
+    "lead, body to board": 2.7635663852236423,
+    "trace over L2": 0.6062234124998447,
+    "part RO2": 1.2481942317932333,
+    "through-hole or via": 0.13682663585276447,
+    "plane transition": 0.6786280314170364,
+    "trace over L3": 5.054854053113694
+   },
+   "PNP collector": {
+    "inside the package": 2.8207721512746087,
+    "lead, body to board": 2.662837056972209,
+    "trace over L2": 0.48351213038864926,
+    "part C16d": 0.7411849465389557,
+    "through-hole or via": 0.10294206656183685
+   },
+   "PNP driver collector": {
+    "inside the package": 3.1797492646411865,
+    "lead, body to board": 2.694963891227095,
+    "trace over L2": 0.5419453940601235,
+    "part C14d": 0.739562003755412,
+    "through-hole or via": 0.10085091888174455
+   },
+   "PNP sense": {
+    "part RO2": 1.3523597330084502
+   }
+  },
+  "h_pp": 0.2104,
+  "eps_pp": 4.4,
+  "capacitance": {
+   "bp": {
+    "traces": 15.43913295295344,
+    "pads": 1.2831787952054772,
+    "total": 16.722311748158916
+   },
+   "bn": {
+    "traces": 10.496922206109105,
+    "pads": 1.2831787952054778,
+    "total": 11.780101001314582
+   },
+   "outi": {
+    "traces": 18.843647654683814,
+    "pads": 3.582038405714011,
+    "total": 22.425686060397826
+   },
+   "d1": {
+    "traces": 9.370589471918144,
+    "pads": 2.0856191074919357,
+    "total": 11.456208579410081
+   },
+   "d2": {
+    "traces": 11.950374565472439,
+    "pads": 2.16632947468375,
+    "total": 14.116704040156188
+   },
+   "e15": {
+    "traces": 0.9872614806418741,
+    "pads": 1.8469679657794678,
+    "total": 2.834229446421342
+   },
+   "e16": {
+    "traces": 0.9872614806418741,
+    "pads": 1.84696796577947,
+    "total": 2.834229446421344
+   },
+   "b13": {
+    "traces": 0.2890450590822882,
+    "pads": 0.7665611406844098,
+    "total": 1.0556061997666981
+   },
+   "b15": {
+    "traces": 0.31870359557942735,
+    "pads": 0.9072825095057037,
+    "total": 1.225986105085131
+   }
+  },
+  "capacitance_void": {
+   "bp": {
+    "traces": 6.06194261429477,
+    "pads": 0.21869880202859643,
+    "total": 6.280641416323366
+   },
+   "bn": {
+    "traces": 3.94419919977752,
+    "pads": 0.21869880202859654,
+    "total": 4.162898001806116
+   },
+   "outi": {
+    "traces": 18.843647654683814,
+    "pads": 3.582038405714011,
+    "total": 22.425686060397826
+   },
+   "d1": {
+    "traces": 9.370589471918144,
+    "pads": 2.0856191074919357,
+    "total": 11.456208579410081
+   },
+   "d2": {
+    "traces": 11.950374565472439,
+    "pads": 2.16632947468375,
+    "total": 14.116704040156188
+   },
+   "e15": {
+    "traces": 0.9872614806418741,
+    "pads": 1.8469679657794678,
+    "total": 2.834229446421342
+   },
+   "e16": {
+    "traces": 0.9872614806418741,
+    "pads": 1.84696796577947,
+    "total": 2.834229446421344
+   },
+   "b13": {
+    "traces": 0.2890450590822882,
+    "pads": 0.7665611406844098,
+    "total": 1.0556061997666981
+   },
+   "b15": {
+    "traces": 0.31870359557942735,
+    "pads": 0.9072825095057037,
+    "total": 1.225986105085131
+   }
+  },
+  "running": {
+   "NPN driver base": {
+    "from CC1's tap": 12.97758100248835,
+    "from the stopper's node side": 10.378524183685073,
+    "from the base pin": 9.529886789152972
+   },
+   "PNP driver base": {
+    "from CC2's tap": 12.97758100248835,
+    "from the stopper's node side": 10.378524183685073,
+    "from the base pin": 9.529886789152972
+   }
+  }
+ },
+ "JLC04161H-2116": {
+  "branches": {
+   "NPN driver base": 12.715619142672931,
+   "NPN CB to base": 14.354690983390658,
+   "NPN driver emitter": 20.021555702747953,
+   "NPN output emitter": 12.010877312100996,
+   "NPN collector": 6.572407490025539,
+   "NPN driver collector": 6.998338168632214,
+   "NPN sense": 1.2844786619342832,
+   "PNP driver base": 12.715619142672931,
+   "PNP CB to base": 14.356093101323708,
+   "PNP driver emitter": 20.042495284078008,
+   "PNP output emitter": 12.010877312100995,
+   "PNP collector": 6.572407490025537,
+   "PNP driver collector": 6.998338168632214,
+   "PNP sense": 1.2844786619342847,
+   "star to R_S": 1.461429756497621
+  },
+  "branches_void": {
+   "NPN driver base": 20.281107384314247,
+   "NPN CB to base": 26.87718284447227,
+   "NPN driver emitter": 20.021555702747953,
+   "NPN output emitter": 12.010877312100996,
+   "NPN collector": 6.572407490025539,
+   "NPN driver collector": 6.998338168632214,
+   "NPN sense": 1.2844786619342832,
+   "PNP driver base": 20.281107384314247,
+   "PNP CB to base": 26.88607622268069,
+   "PNP driver emitter": 20.042495284078008,
+   "PNP output emitter": 12.010877312100995,
+   "PNP collector": 6.572407490025537,
+   "PNP driver collector": 6.998338168632214,
+   "PNP sense": 1.2844786619342847
+  },
+  "groups": {
+   "NPN driver base": {
+    "trace over L2": 2.5708675995006645,
+    "part RX13": 0.6281431826983342,
+    "lead, body to board": 3.150348253778288,
+    "inside the package": 6.366260106695645
+   },
+   "NPN CB to base": {
+    "trace over L2": 4.210300075346317,
+    "part RX13": 0.6281431826983345,
+    "lead, body to board": 3.150348253778288,
+    "inside the package": 6.36589947156772
+   },
+   "NPN driver emitter": {
+    "inside the package": 9.329202214269188,
+    "lead, body to board": 5.238389500155937,
+    "trace over L2": 1.1469011644583476,
+    "through-hole or via": 0.10790982990284613,
+    "plane transition": 1.605066189332899,
+    "trace over L3": 1.9585359242049978,
+    "part RX15": 0.6355508804237393
+   },
+   "NPN output emitter": {
+    "inside the package": 3.6574901385121312,
+    "lead, body to board": 2.7874452428469847,
+    "trace over L2": 0.3944301549836462,
+    "part RO1": 1.1667897045057496,
+    "through-hole or via": 0.06426404980688291,
+    "plane transition": 0.8025330946664495,
+    "trace over L3": 3.137924926779153
+   },
+   "NPN collector": {
+    "inside the package": 2.8156060299382917,
+    "lead, body to board": 2.6827125885176777,
+    "trace over L2": 0.3000255212515367,
+    "part C15d": 0.721056095267053,
+    "through-hole or via": 0.05300725505098133
+   },
+   "NPN driver collector": {
+    "inside the package": 3.1750613682278415,
+    "lead, body to board": 2.716302999468453,
+    "trace over L2": 0.3351195984248616,
+    "part C13d": 0.7201495546097214,
+    "through-hole or via": 0.05170464790133718
+   },
+   "NPN sense": {
+    "part RO1": 1.2844786619342832
+   },
+   "PNP driver base": {
+    "trace over L2": 2.5708675995006645,
+    "part RX14": 0.6281431826983342,
+    "lead, body to board": 3.150348253778288,
+    "inside the package": 6.366260106695645
+   },
+   "PNP CB to base": {
+    "trace over L2": 4.211001134312841,
+    "part RX14": 0.6281431826983345,
+    "lead, body to board": 3.150348253778288,
+    "inside the package": 6.366600530534245
+   },
+   "PNP driver emitter": {
+    "inside the package": 9.344752622078637,
+    "lead, body to board": 5.244223767308572,
+    "trace over L2": 1.1468655816995472,
+    "through-hole or via": 0.10806944680690592,
+    "plane transition": 1.605066189332899,
+    "trace over L3": 1.9579744954928735,
+    "part RX16": 0.6355431813585783
+   },
+   "PNP output emitter": {
+    "inside the package": 3.6574901385121295,
+    "lead, body to board": 2.7874452428469847,
+    "trace over L2": 0.3944301549836481,
+    "part RO2": 1.1667897045057514,
+    "through-hole or via": 0.06426404980688309,
+    "plane transition": 0.8025330946664495,
+    "trace over L3": 3.1379249267791494
+   },
+   "PNP collector": {
+    "inside the package": 2.8156060299382912,
+    "lead, body to board": 2.6827125885176777,
+    "trace over L2": 0.30002552125153603,
+    "part C16d": 0.7210560952670505,
+    "through-hole or via": 0.05300725505098133
+   },
+   "PNP driver collector": {
+    "inside the package": 3.1750613682278415,
+    "lead, body to board": 2.716302999468453,
+    "trace over L2": 0.33511959842486144,
+    "part C14d": 0.7201495546097212,
+    "through-hole or via": 0.05170464790133718
+   },
+   "PNP sense": {
+    "part RO2": 1.2844786619342847
+   }
+  },
+  "h_pp": 0.1164,
+  "eps_pp": 4.16,
+  "capacitance": {
+   "bp": {
+    "traces": 22.931543633584425,
+    "pads": 2.1929088663830183,
+    "total": 25.124452499967443
+   },
+   "bn": {
+    "traces": 15.789383135875704,
+    "pads": 2.1929088663830196,
+    "total": 17.982292002258724
+   },
+   "outi": {
+    "traces": 29.246430025959302,
+    "pads": 6.121581660299258,
+    "total": 35.36801168625856
+   },
+   "d1": {
+    "traces": 14.37477938109162,
+    "pads": 3.5642520354963705,
+    "total": 17.93903141658799
+   },
+   "d2": {
+    "traces": 17.95896561361288,
+    "pads": 3.702183304689154,
+    "total": 21.661148918302032
+   },
+   "e15": {
+    "traces": 1.4977817643028475,
+    "pads": 3.156405360824742,
+    "total": 4.6541871251275895
+   },
+   "e16": {
+    "traces": 1.4977817643028475,
+    "pads": 3.156405360824746,
+    "total": 4.654187125127594
+   },
+   "b13": {
+    "traces": 0.4434042242437468,
+    "pads": 1.3100268865979368,
+    "total": 1.7534311108416836
+   },
+   "b15": {
+    "traces": 0.4889013533400617,
+    "pads": 1.5505149140893475,
+    "total": 2.0394162674294094
+   }
+  },
+  "capacitance_void": {
+   "bp": {
+    "traces": 5.883952928061127,
+    "pads": 0.20209986674646038,
+    "total": 6.086052794807587
+   },
+   "bn": {
+    "traces": 3.8229605436390095,
+    "pads": 0.2020998667464605,
+    "total": 4.02506041038547
+   },
+   "outi": {
+    "traces": 29.246430025959302,
+    "pads": 6.121581660299258,
+    "total": 35.36801168625856
+   },
+   "d1": {
+    "traces": 14.37477938109162,
+    "pads": 3.5642520354963705,
+    "total": 17.93903141658799
+   },
+   "d2": {
+    "traces": 17.95896561361288,
+    "pads": 3.702183304689154,
+    "total": 21.661148918302032
+   },
+   "e15": {
+    "traces": 1.4977817643028475,
+    "pads": 3.156405360824742,
+    "total": 4.6541871251275895
+   },
+   "e16": {
+    "traces": 1.4977817643028475,
+    "pads": 3.156405360824746,
+    "total": 4.654187125127594
+   },
+   "b13": {
+    "traces": 0.4434042242437468,
+    "pads": 1.3100268865979368,
+    "total": 1.7534311108416836
+   },
+   "b15": {
+    "traces": 0.4889013533400617,
+    "pads": 1.5505149140893475,
+    "total": 2.0394162674294094
+   }
+  },
+  "running": {
+   "NPN driver base": {
+    "from CC1's tap": 11.951070419567518,
+    "from the stopper's node side": 10.30466095231048,
+    "from the base pin": 9.575544985123594
+   },
+   "PNP driver base": {
+    "from CC2's tap": 11.951070419567518,
+    "from the stopper's node side": 10.30466095231048,
+    "from the base pin": 9.575544985123594
+   }
+  }
+ },
+ "JLC04161H-3313": {
+  "branches": {
+   "NPN driver base": 12.39696698485151,
+   "NPN CB to base": 13.831771319958431,
+   "NPN driver emitter": 19.622709761580023,
+   "NPN output emitter": 11.535730773637098,
+   "NPN collector": 6.525441253611731,
+   "NPN driver collector": 6.947281356162626,
+   "NPN sense": 1.2716439377284943,
+   "PNP driver base": 12.39696698485151,
+   "PNP CB to base": 13.832993467104833,
+   "PNP driver emitter": 19.643733672846487,
+   "PNP output emitter": 11.535730773637106,
+   "PNP collector": 6.525441253611731,
+   "PNP driver collector": 6.947281356162626,
+   "PNP sense": 1.2716439377284978,
+   "star to R_S": 1.3760873268862683
+  },
+  "branches_void": {
+   "NPN driver base": 20.220413934229917,
+   "NPN CB to base": 26.7910702905116,
+   "NPN driver emitter": 19.622709761580023,
+   "NPN output emitter": 11.535730773637098,
+   "NPN collector": 6.525441253611731,
+   "NPN driver collector": 6.947281356162626,
+   "NPN sense": 1.2716439377284943,
+   "PNP driver base": 20.220413934229917,
+   "PNP CB to base": 26.799766164025513,
+   "PNP driver emitter": 19.643733672846487,
+   "PNP output emitter": 11.535730773637106,
+   "PNP collector": 6.525441253611731,
+   "PNP driver collector": 6.947281356162626,
+   "PNP sense": 1.2716439377284978
+  },
+  "groups": {
+   "NPN driver base": {
+    "trace over L2": 2.2503634303941267,
+    "part RX13": 0.6218014437387588,
+    "lead, body to board": 3.1574770795557123,
+    "inside the package": 6.3673250311629115
+   },
+   "NPN CB to base": {
+    "trace over L2": 3.6854821157982456,
+    "part RX13": 0.6218014437387587,
+    "lead, body to board": 3.1574770795557123,
+    "inside the package": 6.367010680865714
+   },
+   "NPN driver emitter": {
+    "inside the package": 9.329198723556843,
+    "lead, body to board": 5.249739109322828,
+    "trace over L2": 1.0072436297734226,
+    "through-hole or via": 0.08825199062865305,
+    "plane transition": 1.605066189332899,
+    "trace over L3": 1.714074167234827,
+    "part RX15": 0.6291359517305475
+   },
+   "NPN output emitter": {
+    "inside the package": 3.6566346969333496,
+    "lead, body to board": 2.7925033450937318,
+    "trace over L2": 0.3469614450520562,
+    "part RO1": 1.1514124552794927,
+    "through-hole or via": 0.05307057043625306,
+    "plane transition": 0.8025330946664495,
+    "trace over L3": 2.7326151661757656
+   },
+   "NPN collector": {
+    "inside the package": 2.814675173567834,
+    "lead, body to board": 2.6870061105760312,
+    "trace over L2": 0.2612107331254115,
+    "part C15d": 0.7177156523289525,
+    "through-hole or via": 0.04483358401350279
+   },
+   "NPN driver collector": {
+    "inside the package": 3.1742196865230765,
+    "lead, body to board": 2.7208830596941915,
+    "trace over L2": 0.2915378580099236,
+    "part C13d": 0.7169556567514492,
+    "through-hole or via": 0.04368509518398589
+   },
+   "NPN sense": {
+    "part RO1": 1.2716439377284945
+   },
+   "PNP driver base": {
+    "trace over L2": 2.2503634303941267,
+    "part RX14": 0.6218014437387588,
+    "lead, body to board": 3.1574770795557123,
+    "inside the package": 6.3673250311629115
+   },
+   "PNP CB to base": {
+    "trace over L2": 3.6860931893714484,
+    "part RX14": 0.6218014437387587,
+    "lead, body to board": 3.1574770795557123,
+    "inside the package": 6.3676217544389155
+   },
+   "PNP driver emitter": {
+    "inside the package": 9.34474767893085,
+    "lead, body to board": 5.255580687651484,
+    "trace over L2": 1.0072125691743519,
+    "through-hole or via": 0.0883915093992709,
+    "plane transition": 1.605066189332899,
+    "trace over L3": 1.7136090900531666,
+    "part RX16": 0.6291259483044653
+   },
+   "PNP output emitter": {
+    "inside the package": 3.6566346969333483,
+    "lead, body to board": 2.792503345093732,
+    "trace over L2": 0.34696144505205984,
+    "part RO2": 1.1514124552794962,
+    "through-hole or via": 0.05307057043625328,
+    "plane transition": 0.8025330946664495,
+    "trace over L3": 2.7326151661757656
+   },
+   "PNP collector": {
+    "inside the package": 2.8146751735678337,
+    "lead, body to board": 2.6870061105760312,
+    "trace over L2": 0.26121073312541154,
+    "part C16d": 0.7177156523289525,
+    "through-hole or via": 0.04483358401350279
+   },
+   "PNP driver collector": {
+    "inside the package": 3.1742196865230765,
+    "lead, body to board": 2.7208830596941915,
+    "trace over L2": 0.29153785800992343,
+    "part C14d": 0.7169556567514491,
+    "through-hole or via": 0.04368509518398589
+   },
+   "PNP sense": {
+    "part RO2": 1.271643937728498
+   }
+  },
+  "h_pp": 0.0994,
+  "eps_pp": 4.1,
+  "capacitance": {
+   "bp": {
+    "traces": 25.714662796942363,
+    "pads": 2.530915849405644,
+    "total": 28.245578646348008
+   },
+   "bn": {
+    "traces": 17.756139060870453,
+    "pads": 2.530915849405645,
+    "total": 20.287054910276098
+   },
+   "outi": {
+    "traces": 33.111805268201756,
+    "pads": 7.065139954054174,
+    "total": 40.17694522225593
+   },
+   "d1": {
+    "traces": 16.23534956484313,
+    "pads": 4.113632858255996,
+    "total": 20.348982423099127
+   },
+   "d2": {
+    "traces": 20.191532375531143,
+    "pads": 4.2728243507435275,
+    "total": 24.46435672627467
+   },
+   "e15": {
+    "traces": 1.68745750101583,
+    "pads": 3.642922183098591,
+    "total": 5.330379684114421
+   },
+   "e16": {
+    "traces": 1.68745750101583,
+    "pads": 3.6429221830985954,
+    "total": 5.330379684114425
+   },
+   "b13": {
+    "traces": 0.5007953435859022,
+    "pads": 1.5119496579476839,
+    "total": 2.012745001533586
+   },
+   "b15": {
+    "traces": 0.5521813005799338,
+    "pads": 1.7895056338028168,
+    "total": 2.3416869343827504
+   }
+  },
+  "capacitance_void": {
+   "bp": {
+    "traces": 5.910907583773917,
+    "pads": 0.20459022462895518,
+    "total": 6.115497808402872
+   },
+   "bn": {
+    "traces": 3.841303055879586,
+    "pads": 0.20459022462895524,
+    "total": 4.045893280508541
+   },
+   "outi": {
+    "traces": 33.111805268201756,
+    "pads": 7.065139954054174,
+    "total": 40.17694522225593
+   },
+   "d1": {
+    "traces": 16.23534956484313,
+    "pads": 4.113632858255996,
+    "total": 20.348982423099127
+   },
+   "d2": {
+    "traces": 20.191532375531143,
+    "pads": 4.2728243507435275,
+    "total": 24.46435672627467
+   },
+   "e15": {
+    "traces": 1.68745750101583,
+    "pads": 3.642922183098591,
+    "total": 5.330379684114421
+   },
+   "e16": {
+    "traces": 1.68745750101583,
+    "pads": 3.6429221830985954,
+    "total": 5.330379684114425
+   },
+   "b13": {
+    "traces": 0.5007953435859022,
+    "pads": 1.5119496579476839,
+    "total": 2.012745001533586
+   },
+   "b15": {
+    "traces": 0.5521813005799338,
+    "pads": 1.7895056338028168,
+    "total": 2.3416869343827504
+   }
+  },
+  "running": {
+   "NPN driver base": {
+    "from CC1's tap": 11.728578206641098,
+    "from the stopper's node side": 10.28810690802749,
+    "from the base pin": 9.584625781797882
+   },
+   "PNP driver base": {
+    "from CC2's tap": 11.728578206641098,
+    "from the stopper's node side": 10.28810690802749,
+    "from the base pin": 9.584625781797882
+   }
+  }
+ },
+ "JLC04161H-1080": {
+  "branches": {
+   "NPN driver base": 11.931582789264304,
+   "NPN CB to base": 13.067815655926447,
+   "NPN driver emitter": 19.04302368899997,
+   "NPN output emitter": 10.850700400647792,
+   "NPN collector": 6.458703956407906,
+   "NPN driver collector": 6.874716211444434,
+   "NPN sense": 1.2539166028761526,
+   "PNP driver base": 11.931582789264304,
+   "PNP CB to base": 13.068795211770722,
+   "PNP driver emitter": 19.064136667031597,
+   "PNP output emitter": 10.850700400647785,
+   "PNP collector": 6.458703956407905,
+   "PNP driver collector": 6.874716211444433,
+   "PNP sense": 1.2539166028761544,
+   "star to R_S": 1.2531863334375788
+  },
+  "branches_void": {
+   "NPN driver base": 20.134885904188863,
+   "NPN CB to base": 26.670554392356152,
+   "NPN driver emitter": 19.04302368899997,
+   "NPN output emitter": 10.850700400647792,
+   "NPN collector": 6.458703956407906,
+   "NPN driver collector": 6.874716211444434,
+   "NPN sense": 1.2539166028761526,
+   "PNP driver base": 20.134885904188863,
+   "PNP CB to base": 26.67898379810123,
+   "PNP driver emitter": 19.064136667031597,
+   "PNP output emitter": 10.850700400647785,
+   "PNP collector": 6.458703956407905,
+   "PNP driver collector": 6.874716211444433,
+   "PNP sense": 1.2539166028761544
+  },
+  "groups": {
+   "NPN driver base": {
+    "trace over L2": 1.7820342277241685,
+    "part RX13": 0.6132011847336339,
+    "lead, body to board": 3.167566441459778,
+    "inside the package": 6.368780935346725
+   },
+   "NPN CB to base": {
+    "trace over L2": 2.918519052820432,
+    "part RX13": 0.6132011847336339,
+    "lead, body to board": 3.167566441459778,
+    "inside the package": 6.368528976912603
+   },
+   "NPN driver emitter": {
+    "inside the package": 9.32920823248706,
+    "lead, body to board": 5.265964713860853,
+    "trace over L2": 0.8014426012610992,
+    "through-hole or via": 0.06393904917484863,
+    "plane transition": 1.605066189332899,
+    "trace over L3": 1.3569843341913415,
+    "part RX15": 0.6204185686918678
+   },
+   "NPN output emitter": {
+    "inside the package": 3.6554816610093637,
+    "lead, body to board": 2.7997739654440634,
+    "trace over L2": 0.2767604835694496,
+    "part RO1": 1.1302977067481872,
+    "through-hole or via": 0.039093271549616684,
+    "plane transition": 0.8025330946664495,
+    "trace over L3": 2.1467602176606633
+   },
+   "NPN collector": {
+    "inside the package": 2.8134177167339134,
+    "lead, body to board": 2.6932226335946137,
+    "trace over L2": 0.20482498773343985,
+    "part C15d": 0.7129373362140222,
+    "through-hole or via": 0.03430128213191527
+   },
+   "NPN driver collector": {
+    "inside the package": 3.1730841646757693,
+    "lead, body to board": 2.727501170367558,
+    "trace over L2": 0.2283802740628285,
+    "part C13d": 0.7123838870288826,
+    "through-hole or via": 0.03336671530939462
+   },
+   "NPN sense": {
+    "part RO1": 1.2539166028761526
+   },
+   "PNP driver base": {
+    "trace over L2": 1.7820342277241685,
+    "part RX14": 0.6132011847336339,
+    "lead, body to board": 3.167566441459778,
+    "inside the package": 6.368780935346725
+   },
+   "PNP CB to base": {
+    "trace over L2": 2.91900883074257,
+    "part RX14": 0.6132011847336339,
+    "lead, body to board": 3.167566441459778,
+    "inside the package": 6.36901875483474
+   },
+   "PNP driver emitter": {
+    "inside the package": 9.344755204725384,
+    "lead, body to board": 5.271816204335996,
+    "trace over L2": 0.8014176572014912,
+    "through-hole or via": 0.06405129910196086,
+    "plane transition": 1.605066189332899,
+    "trace over L3": 1.35662466723927,
+    "part RX16": 0.6204054450945952
+   },
+   "PNP output emitter": {
+    "inside the package": 3.655481661009362,
+    "lead, body to board": 2.7997739654440643,
+    "trace over L2": 0.2767604835694537,
+    "part RO2": 1.1302977067481887,
+    "through-hole or via": 0.039093271549616865,
+    "plane transition": 0.8025330946664495,
+    "trace over L3": 2.146760217660649
+   },
+   "PNP collector": {
+    "inside the package": 2.8134177167339134,
+    "lead, body to board": 2.6932226335946137,
+    "trace over L2": 0.20482498773343988,
+    "part C16d": 0.7129373362140219,
+    "through-hole or via": 0.03430128213191527
+   },
+   "PNP driver collector": {
+    "inside the package": 3.1730841646757693,
+    "lead, body to board": 2.727501170367558,
+    "trace over L2": 0.22838027406282835,
+    "part C14d": 0.7123838870288824,
+    "through-hole or via": 0.03336671530939462
+   },
+   "PNP sense": {
+    "part RO2": 1.2539166028761541
+   }
+  },
+  "h_pp": 0.0764,
+  "eps_pp": 3.91,
+  "capacitance": {
+   "bp": {
+    "traces": 30.670510154838485,
+    "pads": 3.140245717452757,
+    "total": 33.81075587229124
+   },
+   "bn": {
+    "traces": 21.263973568098194,
+    "pads": 3.1402457174527587,
+    "total": 24.40421928555095
+   },
+   "outi": {
+    "traces": 40.02476881460215,
+    "pads": 8.766105553897882,
+    "total": 48.79087436850003
+   },
+   "d1": {
+    "traces": 19.56112725716671,
+    "pads": 5.104009273696293,
+    "total": 24.665136530863002
+   },
+   "d2": {
+    "traces": 24.172516791271956,
+    "pads": 5.301526865067921,
+    "total": 29.474043656339877
+   },
+   "e15": {
+    "traces": 2.0259878196837215,
+    "pads": 4.5199727945026185,
+    "total": 6.54596061418634
+   },
+   "e16": {
+    "traces": 2.0259878196837215,
+    "pads": 4.519972794502624,
+    "total": 6.545960614186345
+   },
+   "b13": {
+    "traces": 0.6033822312574895,
+    "pads": 1.8759586335078513,
+    "total": 2.4793408647653408
+   },
+   "b15": {
+    "traces": 0.6652944949865187,
+    "pads": 2.220337513089006,
+    "total": 2.885632008075525
+   }
+  },
+  "capacitance_void": {
+   "bp": {
+    "traces": 5.948298348025067,
+    "pads": 0.2080588780024374,
+    "total": 6.156357226027504
+   },
+   "bn": {
+    "traces": 3.8667578747615914,
+    "pads": 0.2080588780024375,
+    "total": 4.074816752764029
+   },
+   "outi": {
+    "traces": 40.02476881460215,
+    "pads": 8.766105553897882,
+    "total": 48.79087436850003
+   },
+   "d1": {
+    "traces": 19.56112725716671,
+    "pads": 5.104009273696293,
+    "total": 24.665136530863002
+   },
+   "d2": {
+    "traces": 24.172516791271956,
+    "pads": 5.301526865067921,
+    "total": 29.474043656339877
+   },
+   "e15": {
+    "traces": 2.0259878196837215,
+    "pads": 4.5199727945026185,
+    "total": 6.54596061418634
+   },
+   "e16": {
+    "traces": 2.0259878196837215,
+    "pads": 4.519972794502624,
+    "total": 6.545960614186345
+   },
+   "b13": {
+    "traces": 0.6033822312574895,
+    "pads": 1.8759586335078513,
+    "total": 2.4793408647653408
+   },
+   "b15": {
+    "traces": 0.6652944949865187,
+    "pads": 2.220337513089006,
+    "total": 2.885632008075525
+   }
+  },
+  "running": {
+   "NPN driver base": {
+    "from CC1's tap": 11.403257381605357,
+    "from the stopper's node side": 10.263352297045854,
+    "from the base pin": 9.597383486431516
+   },
+   "PNP driver base": {
+    "from CC2's tap": 11.403257381605357,
+    "from the stopper's node side": 10.263352297045854,
+    "from the base pin": 9.597383486431516
+   }
+  }
+ }
+}

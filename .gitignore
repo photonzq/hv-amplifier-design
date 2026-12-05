@@ -1,0 +1,12 @@
+# third-party documents, kept locally
+refs/
+# simulation runs and intermediate data; only sim/results is kept
+sim/*
+!sim/results/
+# the vendor SPICE models are download-only; only the README with their sources is kept
+!sim/models/
+sim/models/*
+!sim/models/README.md
+# Python caches
+__pycache__/
+*.pyc

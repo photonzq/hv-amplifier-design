@@ -1,0 +1,119 @@
+* Bridge drive, four design-A1 modules per side, 1 nF floating load
+* Floating load CL between outa and outb, driven in antiphase by two sides of design-A1
+* modules (4 per side, each with its own RF/RG and a 47-ohm RS), on +-65 V rails.
+* Each module keeps its gain of 40: +-1.25 V in gives +-50 V per side, +-100 V across CL.
+* EINV is an ideal inverter for side B. A build needs a fast inverting buffer, or side-B
+* modules wired as inverting amplifiers of gain -40 (input resistor RF/40, about 98 ohm).
+* Run with:  ngspice -b <file>   or open the file in LTspice.
+.include "../sim/models/_lib/lv_models.lib"
+.include "../sim/models/_lib/onsemi_bjt.lib"
+.include "../sim/models/_lib/diodes_bjt.lib"
+.include "../sim/models/_lib/behavioral.lib"
+.options reltol=1e-4 gmin=1e-12 itl1=500 itl4=200
+
+.subckt HVA inp inn outi vp vn vpl vnl
+* NPN input pair, degenerated, tail current source to vnl, high-voltage cascodes
+Q1 c1 inp e1 2N3904
+Q2 c2 inn e2 2N3904
+RE1 e1 tn 100
+RE2 e2 tn 100
+QTN tn btn etn 2N3904
+RTN etn vnl 66.5
+VTN btn vnl DC 2.0
+VCN bcn 0 DC 6
+XQ5 a1 bcn c1 FZT458
+XQ6 a2 bcn c2 FZT458
+RC1 vp a1 100
+RC2 vp a2 100
+* PNP input pair, mirror image
+Q3 c3 inp e3 2N3906
+Q4 c4 inn e4 2N3906
+RE3 e3 tp 100
+RE4 e4 tp 100
+QTP tp btp etp 2N3906
+RTP vpl etp 66.5
+VTP vpl btp DC 2.0
+VCP bcp 0 DC -6
+XQ7 b1 bcp c3 FZT558
+XQ8 b2 bcp c4 FZT558
+RC3 b1 vn 100
+RC4 b2 vn 100
+* complementary VAS, each with a high-voltage cascode (bases 6 V inside the rails)
+Q9 k1 a1 e9 2N3906
+REV1 vp e9 33
+VCV1 vp bcv1 DC 6
+XQ11 bp bcv1 k1 KSA1381
+Q10 k2 b1 e10 2N3904
+REV2 e10 vn 33
+VCV2 bcv2 vn DC 6
+XQ12 bn bcv2 k2 KSC3503
+* bias spreader (VBE multiplier) and dominant-pole capacitors
+QB bp bb bn 2N3904
+RB1 bp bb 2792
+RB2 bb bn 1k
+CB bp bn 10n
+CC1 bp 0 3p
+CC2 bn 0 3p
+* drivers
+XQ13 vp bp d1 KSC3503
+XQ14 vn bn d2 KSA1381
+RD d1 d2 68
+CDD d1 d2 1u
+QC d1 bcl d2 2N3904
+RCA d1 bcl 820
+RCB bcl d2 1k
+* outputs
+XQ15 vp d1 o1 MJE15034
+XQ16 vn d2 o2 MJE15035
+RO1 o1 outi 1.0
+RO2 o2 outi 1.0
+* current limiters
+QL1 bp bl1 outi 2N3904
+RL1 o1 bl1 100
+QL2 bn bl2 outi 2N3906
+RL2 o2 bl2 100
+.ends
+VVP vp 0 DC 65
+VVN vn 0 DC -65
+VVPL vpl 0 DC 12
+VVNL vnl 0 DC -12
+VIN in 0 DC 0 PULSE(-1.25 1.25 200n 1n 1n 1.8u 4u)
+RTERM in 0 50
+EINV inb 0 in 0 -1
+Xa1 in inna1 outia1 vp vn vpl vnl HVA
+RFa1 outia1 inna1 3900
+RGa1 inna1 0 100
+RSa1 outia1 outa 47
+Xa2 in inna2 outia2 vp vn vpl vnl HVA
+RFa2 outia2 inna2 3900
+RGa2 inna2 0 100
+RSa2 outia2 outa 47
+Xa3 in inna3 outia3 vp vn vpl vnl HVA
+RFa3 outia3 inna3 3900
+RGa3 inna3 0 100
+RSa3 outia3 outa 47
+Xa4 in inna4 outia4 vp vn vpl vnl HVA
+RFa4 outia4 inna4 3900
+RGa4 inna4 0 100
+RSa4 outia4 outa 47
+Xb1 inb innb1 outib1 vp vn vpl vnl HVA
+RFb1 outib1 innb1 3900
+RGb1 innb1 0 100
+RSb1 outib1 outb 47
+Xb2 inb innb2 outib2 vp vn vpl vnl HVA
+RFb2 outib2 innb2 3900
+RGb2 innb2 0 100
+RSb2 outib2 outb 47
+Xb3 inb innb3 outib3 vp vn vpl vnl HVA
+RFb3 outib3 innb3 3900
+RGb3 innb3 0 100
+RSb3 outib3 outb 47
+Xb4 inb innb4 outib4 vp vn vpl vnl HVA
+RFb4 outib4 innb4 3900
+RGb4 innb4 0 100
+RSb4 outib4 outb 47
+CL outa outb 1e-09
+* the differential load voltage is v(outa)-v(outb)
+.tran 0.2n 4.2u 0 0.2n
+* .ac dec 50 1k 200meg
+.end

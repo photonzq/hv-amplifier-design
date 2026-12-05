@@ -1,0 +1,162 @@
+* Design A with a delayed fold-back limit on each output transistor
+* +-100 V, DC-10 MHz amplifier for capacitive loads (gain 40, 50-ohm input), +-120 V rails.
+* Load: 300 pF behind RS = 47 ohm.  Analyses: a +-100 V step (below), or uncomment the
+* AC sweep.  Run with:  ngspice -b <file>   or open the file in LTspice.
+* Models: ../sim/models/_lib/ (vendor cards; KSA1381 CJC corrected, see models.py).
+* Parts of design A, the symmetric voltage-feedback amplifier (subcircuit HVA):
+*   Q1/Q2, Q3/Q4  complementary input pairs on +-12 V (2N3904/2N3906 class), each with
+*                 100-ohm emitter resistors; the degeneration lowers the transconductance so
+*                 that the dominant-pole capacitors can be small, which raises the slew rate
+*   QTN/QTP       19-mA tail current sources ((2.0 V - VBE)/66.5 ohm, note Eq. 18)
+*   XQ5-XQ8       300-V cascodes (KSC3503/KSA1381, bases at +-6 V) that keep the input pairs
+*                 at about 5 V and take the high voltage
+*   RC1-RC4       100-ohm loads to the +-120 V rails; the drop across RC1 (RC3) drives the
+*                 PNP (NPN) VAS transistor, so the VAS idles at (I_tail/2*RC - VEB)/REV = 7 mA
+*                 and can swing to about 34-37 mA when the input pair switches fully (note Eq. 19)
+*   Q9/Q10        voltage-amplification (VAS) transistors with 33-ohm emitter resistors
+*   XQ11/XQ12     300-V cascodes of the VAS, bases 6 V inside the rails (VCV1, VCV2)
+*   QB, RB1, RB2  VBE multiplier between bp and bn; RB1 sets the output idle current (50 mA)
+*   CB            10 nF across the multiplier, so the two halves move together at speed
+*   CC1/CC2       3 pF from each VAS node to ground: the dominant pole (with the device
+*                 capacitances, about 14 pF in all), for 53-61 degrees of phase margin
+*   XQ13/XQ14     drivers (KSC3503/KSA1381) with RD = 68 ohm between their emitters
+*   CDD           1 uF across RD: supplies the current that recharges the output pair's
+*                 collector-base capacitance on each edge, which RD alone cannot (note
+*                 Section 3.1); its value sets the ripple across the link, 3 mV at full power
+*   QC, RCA, RCB  clamp across RD: a VBE multiplier (2N3904, 820 ohm over 1 kOhm, 5 mA at idle)
+*                 that carries the part of that charge, 30 mA on average at 2 MHz and full
+*                 swing, which RD cannot carry, so the output pair's bias settles instead of
+*                 drifting at full power (note Section 3.1)
+*   XQ15/XQ16     MJE15034/MJE15035 output pair (350 V, 4 A, f_T >= 30 MHz), 1-ohm emitters
+*   QL1/QL2       current limiters: they divert the VAS current when the drop across an
+*                 emitter resistor reaches one VBE (onset 0.7-0.8 A, limit 0.9-1.2 A)
+* Outside the subcircuit: RF/RG set the gain (1 + 3900/100 = 40); RS = 47 ohm isolates the
+* load capacitance from the loop; RTERM is the 50-ohm input termination.
+* In this variant each output transistor has a delayed fold-back limit (note Section 5.13):
+*   RF1/RF2       1.5-ohm sense resistors in series with RO1/RO2 (nodes m1/m2), so that the fold
+*                 transistors sense 2.5 V/A; QL1/QL2 still sense RO alone (emitters at m1/m2)
+*   QF1/QF2       fold transistors (2N3904/2N3906); like QL1/QL2 they divert the VAS current from
+*                 bp/bn when their base-emitter voltage reaches about 0.65 V
+*   RFA1/RFA2     330 ohm from the output transistor's emitter: the current term
+*   RFC1/RFC2     130 kOhm from the rail on the same side: the collector-emitter-voltage term
+*   RFB1/RFB2     4.3 kOhm from the fold transistor's base to outi
+*   CF1/CF2       33 nF from the base to outi: both terms averaged over CF/G = 10.1 us, so the
+*                 short high-voltage current pulses of the specified load pass, while a short or a
+*                 full-scale step into a large capacitor is folded; the fold line is about
+*                 0.28 A - 1.0 mA/V x V_CE of averaged current
+*   RZ1/RZ2       10 ohm in series with CF1/CF2 (node zf1/zf2): a zero at 482 kHz in the loop that
+*                 the fold transistor closes while it limits; without it that loop rings in shorts
+*                 and in steps into large capacitors (note Section 5.13, foldback_loop.py)
+*   QD1/QD2       collector diodes of QF1/QF2 (nodes cq1/cq2), simulated as diode-connected 2N3904
+*                 because the model library holds no small-signal diode: QF1 only takes current from
+*                 bp and QF2 only gives it to bn, so their base-collector junctions cannot conduct the
+*                 wrong way on hard edges (a 4 % overshoot of the falling edge into 300 pF without them)
+*   CLD1/CLD2     220 pF across RL1/RL2: with RL they cancel the pole of the limiter transistor's
+*                 input capacitance while it conducts, which steadies the limiter's own loop (it rings
+*                 at 17-26 MHz in sustained limiting without them)
+*   RB1           3016 ohm for 50 mA of idle current, since each side's emitter resistance is
+*                 now 2.5 ohm
+.include "../sim/models/_lib/lv_models.lib"
+.include "../sim/models/_lib/onsemi_bjt.lib"
+.include "../sim/models/_lib/diodes_bjt.lib"
+.include "../sim/models/_lib/behavioral.lib"
+.options reltol=1e-4 gmin=1e-12 itl1=500 itl4=200
+
+.subckt HVA inp inn outi vp vn vpl vnl
+* NPN input pair, degenerated, tail current source to vnl, high-voltage cascodes
+Q1 c1 inp e1 2N3904
+Q2 c2 inn e2 2N3904
+RE1 e1 tn 100
+RE2 e2 tn 100
+QTN tn btn etn 2N3904
+RTN etn vnl 66.5
+VTN btn vnl DC 2.0
+VCN bcn 0 DC 6
+XQ5 a1 bcn c1 KSC3503
+XQ6 a2 bcn c2 KSC3503
+RC1 vp a1 100
+RC2 vp a2 100
+* PNP input pair, mirror image (lvp: the low-voltage PNP type, 2N3906 unless a symmetry check
+* of h2_trace.py replaces it)
+Q3 c3 inp e3 2N3906
+Q4 c4 inn e4 2N3906
+RE3 e3 tp 100
+RE4 e4 tp 100
+QTP tp btp etp 2N3906
+RTP vpl etp 66.5
+VTP vpl btp DC 2.0
+VCP bcp 0 DC -6
+XQ7 b1 bcp c3 KSA1381
+XQ8 b2 bcp c4 KSA1381
+RC3 b1 vn 100
+RC4 b2 vn 100
+* complementary VAS, each with a high-voltage cascode (bases 6 V inside the rails)
+Q9 k1 a1 e9 2N3906
+REV1 vp e9 33
+VCV1 vp bcv1 DC 6
+XQ11 bp bcv1 k1 KSA1381
+Q10 k2 b1 e10 2N3904
+REV2 e10 vn 33
+VCV2 bcv2 vn DC 6
+XQ12 bn bcv2 k2 KSC3503
+* bias spreader (VBE multiplier) and dominant-pole capacitors
+QB bp bb bn 2N3904
+RB1 bp bb 3016
+RB2 bb bn 1k
+CB bp bn 10n
+CC1 bp 0 3p
+CC2 bn 0 3p
+* drivers
+XQ13 vp bp d1 KSC3503
+XQ14 vn bn d2 KSA1381
+RD d1 d2 68
+CDD d1 d2 1u
+QC d1 bcl d2 2N3904
+RCA d1 bcl 820
+RCB bcl d2 1k
+* outputs, with the fold-back sense resistors
+XQ15 vp d1 o1 MJE15034
+XQ16 vn d2 o2 MJE15035
+RO1 o1 m1 1.0
+RF1 m1 outi 1.5
+RO2 o2 m2 1.0
+RF2 m2 outi 1.5
+* delayed fold-back limiters
+QF1 cq1 bf1 outi 2N3904
+RFA1 o1 bf1 330
+RFB1 bf1 outi 4300
+RFC1 bf1 vp 130000.0
+RZ1 bf1 zf1 10
+CF1 zf1 outi 33n
+QF2 cq2 bf2 outi 2N3906
+RFA2 o2 bf2 330
+RFB2 bf2 outi 4300
+RFC2 bf2 vn 130000.0
+RZ2 bf2 zf2 10
+CF2 zf2 outi 33n
+* collector diodes of the fold transistors (diode-connected 2N3904)
+QD1 bp bp cq1 2N3904
+QD2 cq2 cq2 bn 2N3904
+* current limiters
+QL1 bp bl1 m1 2N3904
+RL1 o1 bl1 100
+QL2 bn bl2 m2 2N3906
+RL2 o2 bl2 100
+CLD1 o1 bl1 220p
+CLD2 o2 bl2 220p
+.ends
+VVP vp 0 DC 120
+VVN vn 0 DC -120
+VVPL vpl 0 DC 12
+VVNL vnl 0 DC -12
+VIN in 0 DC 0 PULSE(-2.5 2.5 200n 1n 1n 1.8u 4u)
+RTERM in 0 50
+X1 in inn outi vp vn vpl vnl HVA
+RF outi inn 3900
+RG inn 0 100
+RS outi out 47
+CL out 0 3e-10
+* the amplifier's high-voltage output is node out (across CL); outi is before RS
+.tran 0.2n 4.2u 0 0.2n
+* .ac dec 50 1k 200meg
+.end

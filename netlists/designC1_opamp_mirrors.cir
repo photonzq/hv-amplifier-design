@@ -1,0 +1,99 @@
+* Design C1: THS3001 op-amp front end whose supply currents are mirrored onto the node
+* +-100 V, DC-10 MHz amplifier for capacitive loads (gain 40, 50-ohm input), +-120 V rails.
+* Load: 300 pF behind RS = 47 ohm.  Analyses: a +-100 V step (below), or uncomment the
+* AC sweep.  Run with:  ngspice -b <file>   or open the file in LTspice.
+* Models: ../sim/models/_lib/ (vendor cards; KSA1381 CJC corrected, see models.py).
+* Parts of design C1, the op-amp front end with supply-current mirrors (subcircuit HVA):
+*   XU1           THS3001 current-feedback op amp at a noise gain of about 5.5
+*                 (1 + RFB/(RF || RG)); its non-inverting input is the amplifier's input, its
+*                 inverting input the RF/RG junction (inn)
+*   RFB           1.02 kOhm local feedback from the op amp's output (uo) to inn
+*   RL            276-ohm load from uo to ground: the current the op amp delivers into RL and
+*                 RFB is drawn from its supply pins
+*   XQS1/XQS2     300-V common-base level shifters (KSC3503/KSA1381), bases on the +-15 V
+*                 rails; their emitters are the op amp's supply pins (about +-14.3 V) and their
+*                 collectors pass its supply currents to the mirrors
+*   XQM1/XQM2     300-V current mirror from +120 V (KSA1381, 47-ohm emitter resistors RM1/RM2)
+*   XQM3/XQM4     300-V current mirror from -120 V (KSC3503, 47-ohm emitter resistors RM3/RM4)
+*   XQ11/XQ12     300-V cascodes from the mirror outputs onto bp/bn, bases 8 V inside the rails
+*                 (VCV1, VCV2), which keeps the mirror outputs out of saturation at 55 mA
+*   QB, RB1, RB2  VBE multiplier between bp and bn; RB1 = 2782 ohm sets the output idle current
+*                 (50 mA)
+*   CB, CC1/CC2, XQ13/XQ14, RD, CDD, QC/RCA/RCB, XQ15/XQ16, RO1/RO2
+*                 bias-spreader and dominant-pole capacitors, drivers, speed-up capacitor, clamp,
+*                 output pair and current limiters QL1/QL2 as in design A
+* The node bp/bn therefore receives I(V+) - I(V-), the op amp's output current; the mirrors idle
+* at the op amp's quiescent current (about 6 mA).
+* Outside the subcircuit: RF = 7.8 kOhm and RG = 236 ohm (gain 1 + RF/RG + RF/(RL + RFB) = 40.07,
+* note Eq. 44); RS = 47 ohm isolates the load capacitance from the loop; RTERM is the 50-ohm
+* input termination.  The low-voltage rails (VVPL, VVNL) are +-15 V in this design.
+* Model of XU1: TI's THS3001 macromodel (SLOJ001) as downloaded, in ti_opamps.lib (see models.py).
+.include "../sim/models/_lib/lv_models.lib"
+.include "../sim/models/_lib/onsemi_bjt.lib"
+.include "../sim/models/_lib/diodes_bjt.lib"
+.include "../sim/models/_lib/behavioral.lib"
+.include "../sim/models/_lib/ti_opamps.lib"
+.options reltol=1e-4 gmin=1e-12 itl1=500 itl4=200
+
+.subckt HVA inp inn outi vp vn vpl vnl
+XU1 inp inn up un uo THS3001
+RFB uo inn 1020
+RL uo 0 276
+* common-base level shifters carrying the op amp's supply currents
+XQS1 m1 vpl up KSC3503
+XQS2 m2 vnl un KSA1381
+* high-voltage current mirrors
+XQM1 m1 m1 em1 KSA1381
+RM1 vp em1 47
+XQM2 k1 m1 em2 KSA1381
+RM2 vp em2 47
+XQM3 m2 m2 em3 KSC3503
+RM3 em3 vn 47
+XQM4 k2 m2 em4 KSC3503
+RM4 em4 vn 47
+* cascodes onto the node (bases VCV inside the rails)
+VCV1 vp bcv1 DC 8
+XQ11 bp bcv1 k1 KSA1381
+VCV2 bcv2 vn DC 8
+XQ12 bn bcv2 k2 KSC3503
+* bias spreader (VBE multiplier) and dominant-pole capacitors
+QB bp bb bn 2N3904
+RB1 bp bb 2782
+RB2 bb bn 1k
+CB bp bn 10n
+CC1 bp 0 3p
+CC2 bn 0 3p
+* drivers
+XQ13 vp bp d1 KSC3503
+XQ14 vn bn d2 KSA1381
+RD d1 d2 68
+CDD d1 d2 1u
+QC d1 bcl d2 2N3904
+RCA d1 bcl 820
+RCB bcl d2 1k
+* outputs
+XQ15 vp d1 o1 MJE15034
+XQ16 vn d2 o2 MJE15035
+RO1 o1 outi 1.0
+RO2 o2 outi 1.0
+* current limiters
+QL1 bp bl1 outi 2N3904
+RL1 o1 bl1 100
+QL2 bn bl2 outi 2N3906
+RL2 o2 bl2 100
+.ends
+VVP vp 0 DC 120
+VVN vn 0 DC -120
+VVPL vpl 0 DC 15
+VVNL vnl 0 DC -15
+VIN in 0 DC 0 PULSE(-2.5 2.5 200n 1n 1n 1.8u 4u)
+RTERM in 0 50
+X1 in inn outi vp vn vpl vnl HVA
+RF outi inn 7800
+RG inn 0 236
+RS outi out 47
+CL out 0 3e-10
+* the amplifier's high-voltage output is node out (across CL); outi is before RS
+.tran 0.2n 4.2u 0 0.2n
+* .ac dec 50 1k 200meg
+.end

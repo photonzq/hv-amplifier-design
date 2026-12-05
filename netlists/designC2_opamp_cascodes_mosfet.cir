@@ -1,0 +1,117 @@
+* Design C2 with a MOSFET output pair: FQP3P50 and FDP5N50NZ (the FDD5N50NZ's die)
+* +-100 V, DC-10 MHz amplifier for capacitive loads (gain 40, 50-ohm input), +-120 V rails.
+* Load: 300 pF behind RS = 47 ohm.  Analyses: a +-100 V step (below), or uncomment the
+* AC sweep.  Run with:  ngspice -b <file>   or open the file in LTspice.
+* Models: ../sim/models/_lib/ (vendor cards; KSA1381 CJC corrected, see models.py).
+* Parts of design C2, the op-amp front end that drives design A's input cascodes (subcircuit HVA):
+*   XU1           THS3001 current-feedback op amp on the +-15 V rails, at an error gain of 5
+*                 (RFB/RIN) and a noise gain of 6; its non-inverting input takes the RF/RG
+*                 junction (inn), because the converter after it inverts
+*   RIN, RFB      200-ohm input resistor from the amplifier's input to the inverting input (ni)
+*                 and 1-kOhm feedback resistor from the op amp's output (uo) to ni
+*   RP, RN        1.13-kOhm converter resistors from uo to the emitters of XQ5 and XQ7; with the
+*                 emitters at about +-10.6 V each carries 9.4 mA at idle, design A's current per
+*                 side, and a rising op-amp output takes current from XQ5 and gives it to XQ7
+*   XQ5/XQ7       300-V input cascodes (KSC3503/KSA1381), bases at +-11.3 V (VCN, VCP)
+*   RC1, RC3      100-ohm collector resistors to the +-120 V rails, as in design A
+*   Q9/Q10        voltage-amplification (VAS) transistors (2N3906/2N3904) with 33-ohm emitter
+*                 resistors REV1/REV2, as in design A
+*   XQ11/XQ12     300-V cascodes of the VAS, bases 6 V inside the rails (VCV1, VCV2)
+*   QB, RB1, RB2  VBE multiplier between bp and bn; RB1 = 2746 ohm sets the output idle current
+*                 (50 mA)
+*   CB, CC1/CC2, XQ13/XQ14, RD, CDD, QC/RCA/RCB, XQ15/XQ16, RO1/RO2
+*                 bias-spreader and dominant-pole capacitors, drivers, speed-up capacitor, clamp,
+*                 output pair and current limiters QL1/QL2 as in design A
+* Outside the subcircuit: RF = 3.9 kOhm and RG = 82.98 ohm divide the output by 48, which with the
+* error gain of 5 gives a gain of 40 (note Eq. 45); RS = 47 ohm isolates the load capacitance
+* from the loop; RTERM is the 50-ohm input termination.  The low-voltage rails (VVPL, VVNL) are
+* +-15 V in this design.
+* Model of XU1: TI's THS3001 macromodel (SLOJ001) as downloaded, in ti_opamps.lib (see models.py).
+* In this variant the output pair is two MOSFET source followers (note Section 6.2):
+*   XQ15          FDP5N50NZ: onsemi's model of the N-channel die that is sold as the DPAK
+*                 FDD5N50NZ (500 V, 4 A); the TO-220 FDP5N50NZ itself is no longer made
+*   XQ16          FQP3P50, P-channel, 500 V, 2.7 A, TO-220
+*   RG15/RG16     22-ohm gate stoppers between the drivers' emitters and the gates
+*   RD            430 ohm instead of 68 ohm: the two gate-source voltages (about 8.4 V) lie across
+*                 it, and 430 ohm keeps the drivers' class-A current near 19 mA
+*   RO1/RO2       0.82 ohm instead of 1 ohm: on a fast edge the conducting MOSFET's source resistor
+*                 carries the load current plus the current into the other MOSFET's drain-source
+*                 capacitance, and the current limiter's threshold (VBE/RO) must clear both (note
+*                 Eq. 74); 0.82 ohm raises it by 1/0.82
+*   RB1           the VBE multiplier now spans two VBE and two VGS (about 9.8 V); its value for
+*                 50 mA of idle current is given in the netlist (a trimmer in a build)
+*   (no clamp)    the bipolar stage's clamp is left out: the 8.4 V across the link would turn
+*                 it fully on, and RD's 19.6 mA already carries the gate charge that crosses the
+*                 link at full power, so the bias settles about 70 mV higher (note Section 6.2)
+* Model file: onsemi_mos.lib, the onsemi models as downloaded (see models.py for how ngspice
+* reads their PSpice BSIM3 cards).
+.include "../sim/models/_lib/lv_models.lib"
+.include "../sim/models/_lib/onsemi_bjt.lib"
+.include "../sim/models/_lib/diodes_bjt.lib"
+.include "../sim/models/_lib/behavioral.lib"
+.include "../sim/models/_lib/ti_opamps.lib"
+.include "../sim/models/_lib/onsemi_mos.lib"
+.options reltol=1e-4 gmin=1e-12 itl1=500 itl4=200
+
+.subckt HVA inp inn outi vp vn vpl vnl
+XU1 inn ni vpl vnl uo THS3001
+RIN inp ni 200
+RFB uo ni 1000
+* converter: the op amp drives the input cascodes' emitters
+VCN bcn 0 DC 11.3
+XQ5 a1 bcn e5 KSC3503
+RP uo e5 1130
+VCP bcp 0 DC -11.3
+XQ7 b1 bcp e7 KSA1381
+RN uo e7 1130
+RC1 vp a1 100
+RC3 b1 vn 100
+* complementary VAS with cascodes, as in design A
+Q9 k1 a1 e9 2N3906
+REV1 vp e9 33
+Q10 k2 b1 e10 2N3904
+REV2 e10 vn 33
+VCV1 vp bcv1 DC 6
+XQ11 bp bcv1 k1 KSA1381
+VCV2 bcv2 vn DC 6
+XQ12 bn bcv2 k2 KSC3503
+* bias spreader (VBE multiplier) and dominant-pole capacitors
+QB bp bb bn 2N3904
+RB1 bp bb 12678
+RB2 bb bn 1k
+CB bp bn 10n
+CC1 bp 0 3p
+CC2 bn 0 3p
+* drivers
+XQ13 vp bp d1 KSC3503
+XQ14 vn bn d2 KSA1381
+RD d1 d2 430
+CDD d1 d2 1u
+* outputs (MOSFET source followers behind gate stoppers)
+RG15 d1 g1 22
+RG16 d2 g2 22
+XQ15 vp g1 o1 FDP5N50NZ
+XQ16 vn g2 o2 FQP3P50
+RO1 o1 outi 0.82
+RO2 o2 outi 0.82
+* current limiters
+QL1 bp bl1 outi 2N3904
+RL1 o1 bl1 100
+QL2 bn bl2 outi 2N3906
+RL2 o2 bl2 100
+.ends
+VVP vp 0 DC 120
+VVN vn 0 DC -120
+VVPL vpl 0 DC 15
+VVNL vnl 0 DC -15
+VIN in 0 DC 0 PULSE(-2.5 2.5 200n 1n 1n 1.8u 4u)
+RTERM in 0 50
+X1 in inn outi vp vn vpl vnl HVA
+RF outi inn 3900
+RG inn 0 82.98
+RS outi out 47
+CL out 0 3e-10
+* the amplifier's high-voltage output is node out (across CL); outi is before RS
+.tran 0.2n 4.2u 0 0.2n
+* .ac dec 50 1k 200meg
+.end

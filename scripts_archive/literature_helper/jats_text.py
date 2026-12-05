@@ -1,0 +1,15 @@
+import sys, io, re, html
+# usage: jats_text.py <xml> <out txt>  -> strips tags from body (and abstract), keeps section titles; drops reference list
+sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
+s = open(sys.argv[1], encoding='utf-8', errors='ignore').read()
+s = re.sub(r'<ref-list.*?</ref-list>', '', s, flags=re.S)
+s = re.sub(r'<title>', '\n\n## ', s)
+s = re.sub(r'</title>', '\n', s)
+s = re.sub(r'<p[ >]', '\n<p ', s)
+s = re.sub(r'<caption>', '\n[CAPTION] ', s)
+s = re.sub(r'<[^>]+>', '', s)
+s = html.unescape(s)
+s = re.sub(r'[ \t]+', ' ', s)
+s = re.sub(r'\n\s*\n+', '\n\n', s)
+open(sys.argv[2], 'w', encoding='utf-8').write(s)
+print('chars', len(s))

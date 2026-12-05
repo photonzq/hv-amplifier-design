@@ -1,0 +1,91 @@
+* Design B: discrete current-feedback amplifier
+* +-100 V, DC-10 MHz amplifier for capacitive loads (gain 40, 50-ohm input), +-120 V rails.
+* Load: 300 pF behind RS = 47 ohm.  Analyses: a +-100 V step (below), or uncomment the
+* AC sweep.  Run with:  ngspice -b <file>   or open the file in LTspice.
+* Models: ../sim/models/_lib/ (vendor cards; KSA1381 CJC corrected, see models.py).
+* Parts of design B, the discrete current-feedback amplifier (subcircuit HVA):
+*   Q1/Q2, QI1/QI2  diamond input buffer on +-12 V, 9.5 mA per side ((2.0 V - VEB)/135 ohm)
+*   Q3/Q4         second half of the diamond; their emitters (through 3.3 ohm) form the
+*                 low-impedance inverting input, which takes the feedback current
+*   XQ5/XQ6       300-V cascodes (bases at +-6 V)
+*   XQ7-XQ10      300-V current mirrors (KSA1381 top, KSC3503 bottom, 100-ohm emitters) that
+*                 copy the error current onto the high-impedance nodes bp/bn
+*   QB ... QL2    bias spreader, drivers, speed-up capacitor and clamp, output pair and
+*                 limiters as in design A
+* Outside the subcircuit: RF = 1.5 kOhm and RG = 38.46 ohm (gain 40); in a current-feedback
+* amplifier RF, not the gain, sets the bandwidth (about 13 MHz here).
+.include "../sim/models/_lib/lv_models.lib"
+.include "../sim/models/_lib/onsemi_bjt.lib"
+.include "../sim/models/_lib/diodes_bjt.lib"
+.include "../sim/models/_lib/behavioral.lib"
+.options reltol=1e-4 gmin=1e-12 itl1=500 itl4=200
+
+.subckt HVA inp inn outi vp vn vpl vnl
+* diamond input buffer on +-12 V
+Q1 vnl inp e1 2N3906
+QI1 e1 bi1 ei1 2N3906
+RI1 vpl ei1 135
+VI1 vpl bi1 DC 2.0
+Q2 vpl inp e2 2N3904
+QI2 e2 bi2 ei2 2N3904
+RI2 ei2 vnl 135
+VI2 bi2 vnl DC 2.0
+Q3 c3 e1 x3 2N3904
+R3 x3 inn 3.3
+Q4 c4 e2 x4 2N3906
+R4 x4 inn 3.3
+* high-voltage cascodes
+VCN bcn 0 DC 6
+XQ5 m1 bcn c3 KSC3503
+VCP bcp 0 DC -6
+XQ6 m2 bcp c4 KSA1381
+* high-voltage current mirrors into the bias spreader
+XQ7 m1 m1 em7 KSA1381
+RM7 vp em7 100
+XQ8 bp m1 em8 KSA1381
+RM8 vp em8 100
+XQ9 m2 m2 em9 KSC3503
+RM9 em9 vn 100
+XQ10 bn m2 em10 KSC3503
+RM10 em10 vn 100
+* bias spreader (VBE multiplier) and dominant-pole capacitors
+QB bp bb bn 2N3904
+RB1 bp bb 2.827k
+RB2 bb bn 1k
+CB bp bn 10n
+CC1 bp 0 0p
+CC2 bn 0 0p
+* drivers
+XQ13 vp bp d1 KSC3503
+XQ14 vn bn d2 KSA1381
+RD d1 d2 68
+CDD d1 d2 1u
+QC d1 bcl d2 2N3904
+RCA d1 bcl 820
+RCB bcl d2 1k
+* outputs
+XQ15 vp d1 o1 MJE15034
+XQ16 vn d2 o2 MJE15035
+RO1 o1 outi 1.0
+RO2 o2 outi 1.0
+* current limiters
+QL1 bp bl1 outi 2N3904
+RL1 o1 bl1 100
+QL2 bn bl2 outi 2N3906
+RL2 o2 bl2 100
+.ends
+VVP vp 0 DC 120
+VVN vn 0 DC -120
+VVPL vpl 0 DC 12
+VVNL vnl 0 DC -12
+VIN in 0 DC 0 PULSE(-2.5 2.5 200n 1n 1n 1.8u 4u)
+RTERM in 0 50
+X1 in inn outi vp vn vpl vnl HVA
+RF outi inn 1500
+RG inn 0 38.46
+RS outi out 47
+CL out 0 3e-10
+* the amplifier's high-voltage output is node out (across CL); outi is before RS
+.tran 0.2n 4.2u 0 0.2n
+* .ac dec 50 1k 200meg
+.end
